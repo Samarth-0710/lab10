@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Methods</title>
+    <link rel="stylesheet" href="style10.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        function loadText(){
+            var x = new XMLHttpRequest();
+            x.open("GET","data.txt",true);
+            x.onload = function(){
+                document.getElementById("text1").innerHTML = x.responseText;
+            }
+            x.send();
+        }
+        function loadTextJQuery(){
+            $.ajax({
+                url:"data.txt",
+                success:function(data){
+                    $("#text2").html(data);
+                }
+            });
+        }
+        function getJSON(){
+            $.getJSON("data.json",function(data){
+                $("#text3").html(
+                    "Name:" + data.Name + "<br>" +
+                    "Age:" + data.Age + "<br>" +
+                    "Course:" + data.Course ,
+                );
+            });
+        }
+        function parseJSONData(){
+            var str = '{"Name":"Samarth","Age":20,"Course":"CSE"}';
+            var data = $.parseJSON(str);
+            $("#text4").html(
+                "Name:" + data.Name + "<br>" +
+                "Age:" + data.Age + "<br>" +
+                "Course:" + data.Course ,
+            );
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Ajax Methods</h1>
+        <div class="box">
+            <h2>Ajax without jQuery</h2>
+            <button onclick="loadText()">Load Text</button>
+            <p id="text1"></p>
+        </div>
+        <div class="box">
+            <h2>Ajax with jQuery</h2>
+            <button onclick="loadTextJQuery()">Load Text</button>
+            <p id="text2"></p>
+        </div>
+        <div class="box">
+            <h2>getJSON Method</h2>
+            <button onclick="getJSON()">Load JSON</button>
+            <p id="text3"></p>
+        </div>
+        <div class="box">
+            <h2>parseJSON Method</h2>
+            <button onclick="parseJSONData()">Parse JSON</button>
+            <p id="text4"></p>
+        </div> 
+    </div>
+</body>
+</html>
